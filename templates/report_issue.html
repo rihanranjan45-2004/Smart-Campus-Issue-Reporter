@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Campus Issue</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            padding: 28px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 24px #00000012;
+        }
+
+        h1 { margin-top: 0; color: #1746a2; }
+
+        label {
+            display: block;
+            margin: 17px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea { min-height: 120px; resize: vertical; }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: 0;
+            border-radius: 7px;
+            background: #1746a2;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #12377f; }
+
+        .message { padding: 12px; border-radius: 7px; }
+        .success { background: #dcfce7; color: #166534; }
+        .error { background: #fee2e2; color: #991b1b; }
+
+        .back { display: inline-block; margin-bottom: 20px; }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a class="back" href="/">← Back to Home</a>
+
+        <h1>Report a Campus Issue</h1>
+        <p>Tell us about the problem so the campus team can address it.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category_name, message in messages %}
+                <div class="message {{ category_name }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('report_issue') }}">
+            <label for="title">Issue Title *</label>
+            <input id="title" name="title" maxlength="150"
+                   placeholder="e.g. Classroom fan not working" required>
+
+            <label for="category">Category *</label>
+            <select id="category" name="category" required>
+                <option value="">Select category</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Water">Water</option>
+                <option value="Cleanliness">Cleanliness</option>
+                <option value="Internet">Internet</option>
+                <option value="Classroom">Classroom</option>
+                <option value="Hostel">Hostel</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="description">Description *</label>
+            <textarea id="description" name="description"
+                      placeholder="Explain the issue..." required></textarea>
+
+            <label for="location">Location *</label>
+            <input id="location" name="location"
+                   placeholder="e.g. Block A, Room 204" required>
+
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <button type="submit">Submit Issue</button>
+        </form>
+    </div>
+</body>
+</html>

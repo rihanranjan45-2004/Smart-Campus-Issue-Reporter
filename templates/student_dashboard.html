@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Smart Campus Reporter</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .topbar {
+            background: #1746a2;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .topbar h2 { margin: 0; }
+
+        .topbar nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .topbar nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .topbar nav .logout {
+            border: 1px solid white;
+            padding: 9px 14px;
+            border-radius: 7px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome, .issues-card, .contact-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000008;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 { color: #1746a2; }
+
+        .report-btn {
+            display: inline-block;
+            padding: 13px 20px;
+            margin-top: 10px;
+            background: #1746a2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .contact-card h2 {
+            color: #1746a2;
+            margin-top: 0;
+        }
+
+        .contact-item {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        .contact-item strong {
+            display: inline-block;
+            min-width: 100px;
+        }
+
+        .contact-item a {
+            color: #1746a2;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-note {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .table-wrapper { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1746a2;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .open { background: #fef3c7; color: #92400e; }
+        .in-progress { background: #dbeafe; color: #1d4ed8; }
+        .resolved, .closed { background: #dcfce7; color: #166534; }
+
+        .remark {
+            min-width: 180px;
+            max-width: 280px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .no-remark {
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .empty {
+            color: #64748b;
+            padding: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 0 12px; }
+            .welcome, .issues-card, .contact-card { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <h2>Smart Campus Reporter</h2>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('report_issue') }}">Report New Issue</a>
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome, {{ session.get("full_name", "Student") }}!</h1>
+
+        <p>
+            Manage your campus complaints and track their status
+            from your student dashboard.
+        </p>
+
+        <a class="report-btn" href="{{ url_for('report_issue') }}">
+            + Report New Issue
+        </a>
+    </section>
+
+    <!-- ADMIN CONTACT SECTION -->
+    <section class="contact-card">
+        <h2>Campus Admin Contact</h2>
+
+        {% if admin_contacts %}
+
+            {% for admin in admin_contacts %}
+            <div class="contact-item">
+                <strong>Admin Name:</strong>
+                {{ admin.full_name }}
+            </div>
+
+            <div class="contact-item">
+                <strong>Email:</strong>
+                <a href="mailto:{{ admin.email }}">
+                    {{ admin.email }}
+                </a>
+            </div>
+
+            <div class="contact-item">
+                <strong>Mobile:</strong>
+
+                {% if admin.mobile_number %}
+                    <a href="tel:{{ admin.mobile_number }}">
+                        {{ admin.mobile_number }}
+                    </a>
+                {% else %}
+                    Number not available
+                {% endif %}
+            </div>
+
+            {% if not loop.last %}
+                <hr>
+            {% endif %}
+            {% endfor %}
+
+            <p class="contact-note">
+                Contact the campus administrator for assistance with your reported issues.
+            </p>
+
+        {% else %}
+            <p class="empty">Admin contact details are not available.</p>
+        {% endif %}
+    </section>
+
+    <!-- STUDENT ISSUES SECTION -->
+    <section class="issues-card">
+        <h2>My Campus Issues</h2>
+
+        {% if issues %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Admin Remark</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for issue in issues %}
+                    <tr>
+                        <td>{{ issue.title }}</td>
+                        <td>{{ issue.category }}</td>
+                        <td>{{ issue.location }}</td>
+                        <td>{{ issue.priority }}</td>
+
+                        <td>
+                            <span class="status {{ issue.status|lower|replace(' ', '-') }}">
+                                {{ issue.status }}
+                            </span>
+                        </td>
+
+                        <td class="remark">
+                            {% if issue.admin_remark %}
+                                {{ issue.admin_remark }}
+                            {% else %}
+                                <span class="no-remark">No remark yet</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            <p>You have not reported any issues yet.</p>
+            <p>Click "Report New Issue" to submit your first complaint.</p>
+        </div>
+
+        {% endif %}
+    </section>
+
+</main>
+
+<footer>
+    Smart Campus Reporter &copy; 2026
+</footer>
+
+</body>
+</html>

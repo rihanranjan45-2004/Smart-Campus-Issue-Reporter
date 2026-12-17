@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus Issue Reporter</title>
+
+    <style>
+        nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 25px;
+    flex-wrap: nowrap;
+}
+
+nav a {
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: #ffffff;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 12px #10204012;
+        }
+
+        .logo {
+            color: #174b87;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #26374d;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #1769aa;
+        }
+
+        .hero {
+            padding: 85px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #123b65, #1976b9);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 14px;
+            margin-bottom: 18px;
+            border-radius: 30px;
+            background: #ffffff20;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            margin: 0 auto 18px;
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 28px;
+            color: #e4efff;
+            font-size: 17px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #174b87;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button.primary {
+            background: #f4b942;
+            color: #172033;
+        }
+
+        .button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        section {
+            padding: 60px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 30px;
+            color: #17385d;
+        }
+
+        .section-description {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 35px;
+            color: #64748b;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            padding: 26px;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 1px solid #e5eaf2;
+            box-shadow: 0 5px 18px #10204008;
+        }
+
+        .card .emoji {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            margin-bottom: 8px;
+            color: #17385d;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .steps {
+            background: #eaf1f8;
+        }
+
+        .step-number {
+            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #1769aa;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .database {
+            text-align: center;
+            background: #ffffff;
+        }
+
+        #db-result {
+            margin-top: 15px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            background: #102b49;
+            color: #dce8f6;
+            text-align: center;
+            padding: 28px 15px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 16px 5%;
+            }
+
+            nav a {
+                margin: 0 10px 0 0;
+            }
+
+            .hero {
+                padding: 60px 18px;
+            }
+
+            section {
+                padding: 45px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">🎓 Smart Campus</div>
+
+        <div>
+     <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="{{ url_for('login') }}">Login</a>
+    <a href="{{ url_for('register') }}">Register</a>
+</nav>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="tag">SMART CAMPUS MANAGEMENT</div>
+
+        <h1>A Better Campus Starts With Your Voice</h1>
+
+        <p>
+            Report campus problems, help the administration take action,
+            and track issues towards resolution — all in one place.
+        </p>
+
+        <a href="#categories" class="button primary">
+            Explore Issue Categories
+        </a>
+
+        <a href="#how-it-works" class="button">
+            How It Works
+        </a>
+    </header>
+
+    <section id="categories">
+        <h2 class="section-title">What Can You Report?</h2>
+
+        <p class="section-description">
+            Help keep your campus safe, clean and comfortable
+            by reporting maintenance problems.
+        </p>
+
+        <div class="cards">
+            <article class="card">
+                <div class="emoji">💡</div>
+                <h3>Electrical Issues</h3>
+                <p>Broken fans, lights, switches and other electrical problems.</p>
+            </article>
+
+            <article class="card">
+                <div class="emoji">🚰</div>
+                <h3>Water Problems</h3>
+                <p>Water leakage, broken taps and drinking water issues.</p>
+            </article>
+
+            <article class="card">
+                <div class="emoji">🧹</div>
+                <h3>Cleanliness</h3>
+                <p>Dirty classrooms, washrooms and campus surroundings.</p>
+            </article>
+
+            <article class="card">
+                <div class="emoji">📶</div>
+                <h3>Internet Issues</h3>
+                <p>Wi-Fi connectivity problems in classrooms and hostels.</p>
+            </article>
+
+            <article class="card">
+                <div class="emoji">🏫</div>
+                <h3>Classroom Issues</h3>
+                <p>Damaged furniture, broken desks and classroom maintenance.</p>
+            </article>
+
+            <article class="card">
+                <div class="emoji">🏠</div>
+                <h3>Hostel Issues</h3>
+                <p>Report hostel maintenance and other accommodation problems.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="steps" id="how-it-works">
+        <h2 class="section-title">How It Works</h2>
+
+        <p class="section-description">
+            A simple process to help campus issues reach the right people.
+        </p>
+
+        <div class="cards">
+            <article class="card">
+                <div class="step-number">1</div>
+                <h3>Report an Issue</h3>
+                <p>Describe the problem and provide its campus location.</p>
+            </article>
+
+            <article class="card">
+                <div class="step-number">2</div>
+                <h3>Administration Reviews</h3>
+                <p>The responsible team reviews the complaint and takes action.</p>
+            </article>
+
+            <article class="card">
+                <div class="step-number">3</div>
+                <h3>Track Progress</h3>
+                <p>Check whether your issue is open, in progress or resolved.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="database">
+        <h2 class="section-title">System Status</h2>
+
+        <p class="section-description">
+            Test whether this application can connect to its MySQL database.
+        </p>
+
+        <button class="button primary" id="test-db" onclick="testDatabase()">
+            Test Database Connection
+        </button>
+
+        <p id="db-result" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer>
+        <p>Smart Campus Issue Reporter</p>
+        <p>MCA Project | Built with Python, Flask and MySQL</p>
+    </footer>
+
+    <script>
+        async function testDatabase() {
+            const button = document.getElementById("test-db");
+            const result = document.getElementById("db-result");
+
+            button.disabled = true;
+            button.textContent = "Checking...";
+            result.textContent = "";
+
+            try {
+                const response = await fetch("/health");
+                const data = await response.json();
+
+                if (response.ok && data.status === "ok") {
+                    result.textContent =
+                        "Connected successfully to database: " + data.database;
+                } else {
+                    result.textContent =
+                        "Connection failed. Check MySQL Server and .env settings.";
+                }
+            } catch (error) {
+                result.textContent =
+                    "Unable to contact the application. Check whether Flask is running.";
+            } finally {
+                button.disabled = false;
+                button.textContent = "Test Database Connection";
+            }
+        }
+    </script>
+
+</body>
+</html>

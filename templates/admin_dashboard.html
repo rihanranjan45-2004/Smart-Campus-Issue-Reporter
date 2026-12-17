@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart Campus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 22px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #93c5fd;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1500px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000d;
+            border-left: 4px solid #2563eb;
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 30px;
+            font-weight: bold;
+            color: #172554;
+        }
+
+        .table-box {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 3px 12px #0000000d;
+            margin-bottom: 30px;
+        }
+
+        .table-box h2 {
+            margin-bottom: 20px;
+            color: #172554;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+            white-space: nowrap;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        select, textarea {
+            width: 180px;
+            padding: 9px;
+            margin-bottom: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        textarea {
+            height: 65px;
+            resize: vertical;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .contact-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        .role-label {
+            display: inline-block;
+            padding: 5px 9px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Smart Campus Admin</h2>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Admin Dashboard</h1>
+        <p>Manage and monitor all campus complaints.</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Dashboard Statistics -->
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Issues</h3>
+            <p>{{ total_issues }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Open Issues</h3>
+            <p>{{ open_issues }}</p>
+        </div>
+
+        <div class="card">
+            <h3>In Progress</h3>
+            <p>{{ progress_issues }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Resolved Issues</h3>
+            <p>{{ resolved_issues }}</p>
+        </div>
+
+    </div>
+
+    <!-- Student Contact Directory -->
+
+    <div class="table-box">
+
+        <h2>Student Contact Directory</h2>
+
+        {% if students %}
+
+        <table style="min-width: 650px;">
+
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Email Address</th>
+                    <th>Mobile Number</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+                    <td>{{ student.id }}</td>
+
+                    <td>{{ student.full_name }}</td>
+
+                    <td>{{ student.email }}</td>
+
+                    <td>
+                        {% if student.mobile_number %}
+                            <a class="contact-link"
+                               href="tel:{{ student.mobile_number }}">
+                                {{ student.mobile_number }}
+                            </a>
+                        {% else %}
+                            Not Available
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="role-label">Student</span>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+            <h3>No students registered yet.</h3>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- All Campus Complaints -->
+
+    <div class="table-box">
+
+        <h2>All Campus Complaints</h2>
+
+        {% if issues %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Location</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Admin Remark & Update</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for issue in issues %}
+
+                <tr>
+
+                    <td>{{ issue.id }}</td>
+
+                    <td>{{ issue.full_name }}</td>
+
+                    <td>{{ issue.email }}</td>
+
+                    <td>
+                        {% if issue.mobile_number %}
+                            <a class="contact-link"
+                               href="tel:{{ issue.mobile_number }}">
+                                {{ issue.mobile_number }}
+                            </a>
+                        {% else %}
+                            Not Available
+                        {% endif %}
+                    </td>
+
+                    <td>{{ issue.title }}</td>
+
+                    <td>{{ issue.category }}</td>
+
+                    <td>{{ issue.description }}</td>
+
+                    <td>{{ issue.location }}</td>
+
+                    <td>{{ issue.priority }}</td>
+
+                    <td>{{ issue.status }}</td>
+
+                    <td>
+
+                        <form method="POST"
+                              action="{{ url_for('update_issue', issue_id=issue.id) }}">
+
+                            <select name="status" required>
+
+                                {% for status in allowed_statuses %}
+
+                                    <option value="{{ status }}"
+                                        {% if issue.status == status %}selected{% endif %}>
+                                        {{ status }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <textarea
+                                name="admin_remark"
+                                placeholder="Write admin remark">{{ issue.admin_remark or '' }}</textarea>
+
+                            <button type="submit">
+                                Update Issue
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+            <h3>No complaints reported yet.</h3>
+            <p>Student complaints will appear here.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<footer>
+    Smart Campus Issue Reporter | Admin Panel
+</footer>
+
+</body>
+</html>
